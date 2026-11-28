@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meme Sea Shop - Bảng Giá & Dịch Vụ Cày Thuê</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.12) 0%, transparent 40%);
+    }
+    .font-gaming {
+      font-family: 'Chakra Petch', sans-serif;
+    }
+    .neon-border-cyan {
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.25);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+    }
+    .neon-border-gold {
+      box-shadow: 0 0 18px rgba(234, 179, 8, 0.25);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+    }
+    .card-hover {
+      transition: all 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.7);
+      box-shadow: 0 8px 25px rgba(6, 182, 212, 0.2);
+    }
+    .selected-item {
+      border-color: #22d3ee !important;
+      background: linear-gradient(145deg, rgba(6, 182, 212, 0.18), rgba(15, 23, 42, 0.9)) !important;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.35) !important;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center font-gaming font-bold text-xl text-white shadow-lg">
+          MS
+        </div>
+        <div>
+          <h1 class="font-gaming text-xl sm:text-2xl font-bold tracking-wide bg-gradient-to-r from-cyan-400 via-sky-300 to-purple-400 bg-clip-text text-transparent">
+            MEME SEA SHOP
+          </h1>
+          <p class="text-xs text-slate-400">Bán Trái Power & Cày Thuê Uy Tín</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#bang-gia-trai" class="text-sm text-slate-300 hover:text-cyan-400 transition px-2 py-1">Bán Trái</a>
+        <a href="#bang-gia-cay-thue" class="text-sm text-slate-300 hover:text-cyan-400 transition px-2 py-1">Cày Thuê</a>
+        <a href="#tao-ticket" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-sm px-4 py-2 rounded-lg shadow-lg shadow-cyan-500/25 transition flex items-center gap-2">
+          <span>Gửi Ticket</span>
+          <span id="header-badge" class="bg-slate-950 text-cyan-400 text-xs px-2 py-0.5 rounded-full font-extrabold">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="max-w-6xl mx-auto px-4 pt-8 pb-6 w-full">
+    <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-indigo-950/60 border border-slate-800 p-6 sm:p-8 relative overflow-hidden">
+      <div class="relative z-10 max-w-2xl">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 mb-3">
+          GIAO DỊCH TRỰC TIẾP QUA WEB • CÓ CHỐNG SPAM ĐƠN
+        </span>
+        <h2 class="font-gaming text-2xl sm:text-4xl font-bold text-white leading-tight mb-3">
+          BẢNG GIÁ BÁN ĐỒ & CÀY THUÊ MEME SEA
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+          Chọn các gói trái Power hoặc dịch vụ cày thuê bên dưới để hệ thống tự động tính tổng giá trị. Điền tên nhân vật và bấm gửi Ticket trực tiếp cho shop!
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#bang-gia-trai" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition">
+            Xem Bảng Giá Trái
+          </a>
+          <a href="#bang-gia-cay-thue" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition">
+            Xem Bảng Giá Cày Thuê
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-4 space-y-12 flex-1 w-full">
+
+    <!-- Section 1: Bán Trái Power -->
+    <section id="bang-gia-trai" class="scroll-mt-24">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <h3 class="font-gaming text-2xl font-bold text-amber-400 tracking-wide">
+            1. BẢNG GIÁ BÁN TRÁI / POWER
+          </h3>
+          <p class="text-sm text-slate-400">Bấm chọn gói muốn mua để thêm vào Ticket đặt hàng</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Gói 1 -->
+        <div onclick="toggleService('goi-trai-1')" id="card-goi-trai-1" class="card-hover cursor-pointer rounded-2xl bg-slate-900/90 border border-slate-800 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">COMBO 1</span>
+              <span class="font-gaming text-2xl font-extrabold text-amber-400">50m</span>
+            </div>
+            <h4 class="font-bold text-lg text-white mb-2">Bán tất cả trái này tổng 50m</h4>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              <span class="text-xs px-2 py-1 rounded bg-slate-800 text-purple-300 border border-purple-500/30">Sand Power x64</span>
+              <span class="text-xs px-2 py-1 rounded bg-slate-800 text-purple-300 border border-purple-500/30">Moai Power x51</span>
+              <span class="text-xs px-2 py-1 rounded bg-slate-800 text-emerald-300 border border-emerald-500/30">Barrier Power x99</span>
+              <span class="text-xs px-2 py-1 rounded bg-slate-800 text-emerald-300 border border-emerald-500/30">Spin Power x96</span>
+              <span class="text-xs px-2 py-1 rounded bg-slate-800 text-emerald-300 border border-emerald-500/30">Diamond Power x87</span>
+              <span class="text-xs px-2 py-1 rounded bg-slate-800 text-sky-300 border border-sky-500/30">Bomb Power x99</span>
+            </div>
+          </div>
+          <button type="button" id="btn-goi-trai-1" class="mt-5 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-semibold text-sm border border-slate-700 transition">
+            + Chọn gói 50m
+          </button>
+        </div>
+
+        <!-- Gói 2 -->
+        <div onclick="toggleService('goi-trai-2')" id="card-goi-trai-2" class="card-hover cursor-pointer rounded-2xl bg-slate-900/90 border border-slate-800 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">COMBO 2</span>
+              <span class="font-gaming text-2xl font-extrabold text-amber-400">80m</span>
+            </div>
+            <h4 class="font-bold text-lg text-white mb-2">Tổng giá đống này 80m</h4>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              <span class="text-xs px-2 py-1 rounded bg-slate-800 text-rose-300 border border-rose-500/30">Floppa Power x9</span>
+              <span class="text-xs px-2 py-1 rounded bg-slate-800 text-rose-300 border border-rose-500/30">Dark Power x18</span>
+              <span class="text-xs px-2 py-1 rounded bg-slate-800 text-rose-300 border border-rose-500/30">Dog Power x20</span>
+              <span class="text-xs px-2 py-1 rounded bg-slate-800 text-rose-300 border border-rose-500/30">Dough Power x8</span>
+              <span class="text-xs px-2 py-1 rounded bg-slate-800 text-purple-300 border border-purple-500/30">Flame Power x41</span>
+              <span class="text-xs px-2 py-1 rounded bg-slate-800 text-purple-300 border border-purple-500/30">Paw Power x47</span>
+              <span class="text-xs px-2 py-1 rounded bg-slate-800 text-purple-300 border border-purple-500/30">Snow Power x54</span>
+              <span class="text-xs px-2 py-1 rounded bg-slate-800 text-purple-300 border border-purple-500/30">Gold Power x53</span>
+              <span class="text-xs px-2 py-1 rounded bg-slate-800 text-purple-300 border border-purple-500/30">Water Power x61</span>
+              <span class="text-xs px-2 py-1 rounded bg-slate-800 text-purple-300 border border-purple-500/30">Ice Power x31</span>
+            </div>
+          </div>
+          <button type="button" id="btn-goi-trai-2" class="mt-5 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-semibold text-sm border border-slate-700 transition">
+            + Chọn gói 80m
+          </button>
+        </div>
+
+        <!-- Gói Tổng Hết -->
+        <div onclick="toggleService('goi-trai-full')" id="card-goi-trai-full" class="card-hover cursor-pointer rounded-2xl bg-gradient-to-b from-amber-950/30 to-slate-900 neon-border-gold p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-400 text-slate-950">TRỌN BỘ</span>
+              <span class="font-gaming text-2xl font-extrabold text-amber-400">130m</span>
+            </div>
+            <h4 class="font-bold text-lg text-white mb-2">Tổng hết 130m, ai cần mua thì gửi ticket</h4>
+            <p class="text-sm text-slate-300 leading-relaxed mt-2">
+              Hốt trọn toàn bộ kho trái Power của cả 2 bảng trên (Combo 1 trị giá 50m + Combo 2 trị giá 80m).
+            </p>
+          </div>
+          <button type="button" id="btn-goi-trai-full" class="mt-5 w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+            + Chọn trọn bộ 130m
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Bảng Giá Cày Thuê -->
+    <section id="bang-gia-cay-thue" class="scroll-mt-24">
+      <div class="mb-5">
+        <h3 class="font-gaming text-2xl font-bold text-cyan-400 tracking-wide">
+          2. BẢNG GIÁ CÀY THUÊ MEME SEA
+        </h3>
+        <p class="text-sm text-slate-400">Chọn một hoặc nhiều gói cày thuê bên dưới</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="boost-list">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Section 3: Cam Kết & Lưu Ý -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="rounded-2xl bg-emerald-950/25 border border-emerald-500/35 p-5">
+        <div class="flex items-center gap-2 text-emerald-400 font-bold text-base mb-2">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+          <span>CAM KẾT UY TÍN</span>
+        </div>
+        <p class="text-sm text-slate-200 leading-relaxed">
+          Cam kết uy tín và không scam, nếu bạn không tin tưởng thì bạn có thể gắn bảo mật email.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-amber-950/25 border border-amber-500/35 p-5">
+        <div class="flex items-center gap-2 text-amber-400 font-bold text-base mb-2">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+          <span>LƯU Ý QUAN TRỌNG</span>
+        </div>
+        <p class="text-sm text-slate-200 leading-relaxed">
+          Lưu ý: Dịch vụ này chỉ trao đổi qua game, không có dịch vụ trả tiền thật nào ngoài đời.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 4: Tạo Ticket & Gửi Đơn -->
+    <section id="tao-ticket" class="scroll-mt-24">
+      <div class="rounded-2xl bg-slate-900/95 neon-border-cyan p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-slate-800 mb-6">
+          <div>
+            <h3 class="font-gaming text-2xl font-bold text-white">TẠO TICKET ĐẶT HÀNG</h3>
+            <p class="text-sm text-slate-400">Hỗ trợ gửi tự động qua Webhook / Worker và luôn có sẵn nút sao chép đơn dự phòng</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-slate-400 block">Tổng giá trị đơn</span>
+            <span id="total-price-top" class="font-gaming text-3xl font-extrabold text-cyan-400">0m</span>
+          </div>
+        </div>
+
+        <!-- Trạng thái chống spam -->
+        <div id="anti-spam-banner" class="mb-6 rounded-xl bg-slate-950/90 border border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Chống spam: Giới hạn <strong class="text-cyan-300">60 giây</strong> / lần gửi & chặn gửi trùng đơn liên tục.</span>
+          </div>
+          <span id="cooldown-status" class="font-semibold text-emerald-400">Sẵn sàng nhận đơn</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Danh sách đã chọn -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-semibold text-slate-200 text-sm uppercase tracking-wider">Dịch vụ đã chọn</h4>
+              <button type="button" onclick="clearCart()" class="text-xs text-rose-400 hover:text-rose-300">Xóa tất cả</button>
+            </div>
+
+            <div id="selected-list" class="space-y-2.5 min-h-[140px] max-h-[300px] overflow-y-auto pr-1">
+              <div class="rounded-xl border border-dashed border-slate-700 p-6 text-center text-sm text-slate-400">
+                Chưa chọn dịch vụ nào. Hãy bấm chọn ở bảng giá phía trên!
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4 flex items-center justify-between">
+              <span class="font-semibold text-slate-300">Tổng cộng (trao đổi game):</span>
+              <span id="total-price-bottom" class="font-gaming text-2xl font-bold text-amber-400">0m</span>
+            </div>
+          </div>
+
+          <!-- Form thông tin khách -->
+          <form id="ticket-form" onsubmit="submitTicket(event)" class="lg:col-span-7 space-y-4">
+            <!-- Honeypot ẩn chống bot tự điền form -->
+            <div class="hidden" aria-hidden="true">
+              <label for="website-hp">Website</label>
+              <input type="text" id="website-hp" name="website-hp" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Tên nhân vật Roblox *</label>
+                <input type="text" id="roblox-username" required minlength="2" maxlength="40" placeholder="Ví dụ: vodanhms"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Tên Discord / Facebook / Zalo liên hệ *</label>
+                <input type="text" id="contact-info" required minlength="3" maxlength="80" placeholder="Ví dụ: user#1234 hoặc link FB"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Ghi chú thêm (Tài khoản / Trái dùng để trao đổi...)</label>
+              <textarea id="order-note" rows="3" maxlength="300" placeholder="Ví dụ: Mình đã gắn bảo mật email, online lúc 19h tối..."
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 text-sm"></textarea>
+            </div>
+
+            <!-- Xác nhận chống spam đơn giản (phép cộng ngẫu nhiên) -->
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5 flex flex-wrap items-center justify-between gap-3">
+              <label for="captcha-input" class="text-xs font-semibold text-slate-200 flex items-center gap-2">
+                <span>Xác nhận người thật:</span>
+                <span id="captcha-question" class="px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-300 font-gaming text-sm border border-cyan-500/30">2 + 3 = ?</span>
+              </label>
+              <input type="number" id="captcha-input" required placeholder="Nhập kết quả"
+                class="w-32 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyan-400" />
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button type="submit" id="submit-btn"
+                class="flex-1 min-w-[220px] py-3 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/25 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                Tạo Ticket & Gửi Đơn
+              </button>
+              <button type="button" onclick="copyOrderManual()"
+                class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-700 transition">
+                Sao chép đơn
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Kết quả sau khi gửi -->
+        <div id="ticket-result" class="hidden mt-6 pt-6 border-t border-slate-800">
+          <div id="result-box" class="rounded-xl p-5 border">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h4 id="result-title" class="font-bold text-base"></h4>
+              <span id="ticket-code-badge" class="font-gaming px-3 py-1 rounded-lg bg-slate-950 text-cyan-400 text-sm font-bold border border-cyan-500/30"></span>
+            </div>
+            <p id="result-desc" class="text-sm text-slate-300 mb-3"></p>
+            <pre id="result-summary" class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-200 overflow-x-auto whitespace-pre-wrap font-mono"></pre>
+            <div class="mt-3 flex flex-wrap gap-3">
+              <button type="button" onclick="copyResultSummary()" class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">
+                Copy nội dung hóa đơn
+              </button>
+              <button type="button" onclick="selectAllSummary()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition">
+                Bôi đen toàn bộ hóa đơn
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800/80 mt-12 py-6 text-center text-xs text-slate-500">
+    Meme Sea Shop • Chỉ trao đổi vật phẩm trong game, không giao dịch tiền thật ngoài đời.
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DÁN LINK WEBHOOK DISCORD HOẶC LINK CLOUDFLARE WORKER VÀO DÒNG DƯỚI ĐÂY
+    // Nếu để nguyên hoặc để trống, web vẫn tạo mã Ticket và cho copy đơn đầy đủ.
+    // =========================================================================
+    const DISCORD_WEBHOOK_URL = "";
+    // =========================================================================
+
+    // Cấu hình chống spam (giây)
+    const COOLDOWN_SECONDS = 60;
+    const DUPLICATE_WINDOW_MS = 5 * 60 * 1000; // 5 phút
+    const STORAGE_LAST_SUBMIT_KEY = "ms_shop_last_submit_ts";
+    const STORAGE_LAST_SIG_KEY = "ms_shop_last_order_sig";
+
+    const SERVICES = [
+      { id: 'goi-trai-1', name: 'Bán tất cả trái Combo 1', price: 50, category: 'Bán Trái' },
+      { id: 'goi-trai-2', name: 'Bán tất cả trái Combo 2', price: 80, category: 'Bán Trái' },
+      { id: 'goi-trai-full', name: 'Trọn bộ tất cả trái (Combo 1 + 2)', price: 130, category: 'Bán Trái' },
+      { id: 'cay-purple-katana', name: 'Cày lấy kiếm Purple Katana', price: 5, category: 'Cày Thuê' },
+      { id: 'cay-yellow-blade', name: 'Cày lấy kiếm Yellow Blade', price: 6, category: 'Cày Thuê' },
+      { id: 'cay-uno', name: 'Cày lấy Uno', price: 10, category: 'Cày Thuê' },
+      { id: 'cay-popcat', name: 'Cày lấy Popcat', price: 8, category: 'Cày Thuê' },
+      { id: 'cay-pumkin', name: 'Cày lấy kiếm Pumkin', price: 9, category: 'Cày Thuê' },
+      { id: 'cay-portal', name: 'Lấy kiếm Portal', price: 5, category: 'Cày Thuê' },
+      { id: 'cay-card', name: 'Cày lấy Card', price: 15, category: 'Cày Thuê' }
+    ];
+
+    let selectedIds = new Set();
+    let currentCaptchaAnswer = 0;
+    let cooldownInterval = null;
+
+    function generateCaptcha() {
+      const a = Math.floor(Math.random() * 8) + 1;
+      const b = Math.floor(Math.random() * 8) + 1;
+      currentCaptchaAnswer = a + b;
+      const qEl = document.getElementById('captcha-question');
+      const inputEl = document.getElementById('captcha-input');
+      if (qEl) qEl.textContent = `${a} + ${b} = ?`;
+      if (inputEl) inputEl.value = '';
+    }
+
+    function getRemainingCooldown() {
+      const lastTs = Number(localStorage.getItem(STORAGE_LAST_SUBMIT_KEY) || 0);
+      if (!lastTs) return 0;
+      const elapsedSec = Math.floor((Date.now() - lastTs) / 1000);
+      return Math.max(0, COOLDOWN_SECONDS - elapsedSec);
+    }
+
+    function updateCooldownUI() {
+      const remaining = getRemainingCooldown();
+      const submitBtn = document.getElementById('submit-btn');
+      const statusEl = document.getElementById('cooldown-status');
+
+      if (remaining > 0) {
+        if (submitBtn) submitBtn.disabled = true;
+        if (statusEl) {
+          statusEl.textContent = `Đang chờ: còn ${remaining}s mới gửi đơn tiếp`;
+          statusEl.className = 'font-semibold text-amber-400';
+        }
+      } else {
+        if (submitBtn) submitBtn.disabled = false;
+        if (statusEl) {
+          statusEl.textContent = 'Sẵn sàng nhận đơn';
+          statusEl.className = 'font-semibold text-emerald-400';
+        }
+        if (cooldownInterval) {
+          clearInterval(cooldownInterval);
+          cooldownInterval = null;
+        }
+      }
+    }
+
+    function startCooldownTimer() {
+      localStorage.setItem(STORAGE_LAST_SUBMIT_KEY, String(Date.now()));
+      updateCooldownUI();
+      if (cooldownInterval) clearInterval(cooldownInterval);
+      cooldownInterval = setInterval(updateCooldownUI, 1000);
+    }
+
+    function renderBoostList() {
+      const container = document.getElementById('boost-list');
+      const boosts = SERVICES.filter(s => s.category === 'Cày Thuê');
+      container.innerHTML = boosts.map(item => `
+        <div onclick="toggleService('${item.id}')" id="card-${item.id}" class="card-hover cursor-pointer rounded-2xl bg-slate-900/90 border border-slate-800 p-4 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-cyan-400">Cày Thuê</span>
+            <h4 class="font-bold text-white text-base mt-0.5">${item.name}</h4>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="font-gaming text-xl font-extrabold text-amber-400 block">${item.price}m</span>
+            <span id="btn-${item.id}" class="inline-block mt-1 text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-cyan-300 border border-slate-700 font-medium">
+              + Chọn
+            </span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleService(id) {
+      if (selectedIds.has(id)) {
+        selectedIds.delete(id);
+      } else {
+        if (id === 'goi-trai-full') {
+          selectedIds.delete('goi-trai-1');
+          selectedIds.delete('goi-trai-2');
+        } else if (id === 'goi-trai-1' || id === 'goi-trai-2') {
+          selectedIds.delete('goi-trai-full');
+        }
+        selectedIds.add(id);
+      }
+      updateUI();
+    }
+
+    function clearCart() {
+      selectedIds.clear();
+      updateUI();
+    }
+
+    function updateUI() {
+      SERVICES.forEach(item => {
+        const card = document.getElementById(`card-${item.id}`);
+        const btn = document.getElementById(`btn-${item.id}`);
+        if (!card || !btn) return;
+        const isSelected = selectedIds.has(item.id);
+        if (isSelected) {
+          card.classList.add('selected-item');
+          btn.textContent = '✓ Đã chọn';
+          btn.classList.remove('bg-slate-800', 'text-cyan-300', 'bg-amber-500', 'text-slate-950');
+          btn.classList.add('bg-cyan-500', 'text-slate-950', 'font-bold');
+        } else {
+          card.classList.remove('selected-item');
+          if (item.id === 'goi-trai-full') {
+            btn.textContent = '+ Chọn trọn bộ 130m';
+            btn.className = 'mt-5 w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition';
+          } else if (item.category === 'Bán Trái') {
+            btn.textContent = `+ Chọn gói ${item.price}m`;
+            btn.className = 'mt-5 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-semibold text-sm border border-slate-700 transition';
+          } else {
+            btn.textContent = '+ Chọn';
+            btn.className = 'inline-block mt-1 text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-cyan-300 border border-slate-700 font-medium';
+          }
+        }
+      });
+
+      const selectedItems = SERVICES.filter(s => selectedIds.has(s.id));
+      const total = selectedItems.reduce((sum, item) => sum + item.price, 0);
+
+      document.getElementById('header-badge').textContent = selectedItems.length;
+      document.getElementById('total-price-top').textContent = `${total}m`;
+      document.getElementById('total-price-bottom').textContent = `${total}m`;
+
+      const listEl = document.getElementById('selected-list');
+      if (selectedItems.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-700 p-6 text-center text-sm text-slate-400">
+            Chưa chọn dịch vụ nào. Hãy bấm chọn ở bảng giá phía trên!
+          </div>`;
+      } else {
+        listEl.innerHTML = selectedItems.map(item => `
+          <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-950 border border-slate-800 px-3.5 py-2.5">
+            <div>
+              <span class="text-xs text-cyan-400 block">${item.category}</span>
+              <span class="text-sm font-medium text-white">${item.name}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-gaming font-bold text-amber-400">${item.price}m</span>
+              <button type="button" onclick="toggleService('${item.id}')" class="text-slate-500 hover:text-rose-400 text-sm font-bold px-1">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function buildOrderData() {
+      const selectedItems = SERVICES.filter(s => selectedIds.has(s.id));
+      const total = selectedItems.reduce((sum, item) => sum + item.price, 0);
+      const robloxUser = document.getElementById('roblox-username').value.trim() || '(Chưa nhập)';
+      const contact = document.getElementById('contact-info').value.trim() || '(Chưa nhập)';
+      const note = document.getElementById('order-note').value.trim() || 'Không có';
+      const ticketCode = '#MS-' + Math.floor(1000 + Math.random() * 9000);
+
+      const itemsText = selectedItems.length > 0
+        ? selectedItems.map(i => `• ${i.name} (${i.price}m)`).join('\n')
+        : '• (Chưa chọn dịch vụ)';
+
+      const summaryText = [
+        `🎫 MÃ TICKET: ${ticketCode}`,
+        `👤 Nhân vật Roblox: ${robloxUser}`,
+        `📞 Liên hệ: ${contact}`,
+        `📦 Dịch vụ đặt:`,
+        itemsText,
+        `💰 Tổng cộng: ${total}m (Trao đổi qua game)`,
+        `📝 Ghi chú: ${note}`
+      ].join('\n');
+
+      const orderSignature = [
+        robloxUser.toLowerCase(),
+        contact.toLowerCase(),
+        selectedItems.map(i => i.id).sort().join(','),
+        note.toLowerCase()
+      ].join('|');
+
+      return { selectedItems, total, robloxUser, contact, note, ticketCode, itemsText, summaryText, orderSignature };
+    }
+
+    function copyToClipboardSafe(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function submitTicket(e) {
+      e.preventDefault();
+
+      // 1. Honeypot check
+      const honeypotVal = document.getElementById('website-hp').value.trim();
+      if (honeypotVal !== '') {
+        return;
+      }
+
+      // 2. Cooldown check
+      const remaining = getRemainingCooldown();
+      if (remaining > 0) {
+        alert(`Bạn vừa gửi đơn! Vui lòng đợi ${remaining} giây nữa để chống spam.`);
+        return;
+      }
+
+      const data = buildOrderData();
+
+      if (data.selectedItems.length === 0) {
+        alert('Vui lòng chọn ít nhất 1 gói trái hoặc dịch vụ cày thuê trước khi gửi Ticket!');
+        return;
+      }
+
+      // 3. Captcha check
+      const userCaptcha = Number(document.getElementById('captcha-input').value);
+      if (userCaptcha !== currentCaptchaAnswer) {
+        alert('Kết quả phép tính xác nhận chưa đúng! Vui lòng thử lại.');
+        generateCaptcha();
+        return;
+      }
+
+      // 4. Duplicate order check within 5 minutes
+      try {
+        const rawLastSig = localStorage.getItem(STORAGE_LAST_SIG_KEY);
+        if (rawLastSig) {
+          const parsedSig = JSON.parse(rawLastSig);
+          if (
+            parsedSig.sig === data.orderSignature &&
+            Date.now() - parsedSig.ts < DUPLICATE_WINDOW_MS
+          ) {
+            alert('Đơn hàng giống hệt vừa được gửi trong vòng 5 phút gần đây. Vui lòng không gửi trùng liên tục!');
+            return;
+          }
+        }
+      } catch (_) {}
+
+      const submitBtn = document.getElementById('submit-btn');
+      const resultDiv = document.getElementById('ticket-result');
+      const resultBox = document.getElementById('result-box');
+      const resultTitle = document.getElementById('result-title');
+      const resultDesc = document.getElementById('result-desc');
+      const ticketBadge = document.getElementById('ticket-code-badge');
+      const resultSummary = document.getElementById('result-summary');
+
+      ticketBadge.textContent = data.ticketCode;
+      resultSummary.textContent = data.summaryText;
+
+      const cleanedUrl = (DISCORD_WEBHOOK_URL || '').trim();
+      const isEndpointConfigured = cleanedUrl.startsWith('https://') &&
+        !cleanedUrl.includes('DÁN_LINK_WEBHOOK');
+
+      if (!isEndpointConfigured) {
+        startCooldownTimer();
+        generateCaptcha();
+        localStorage.setItem(STORAGE_LAST_SIG_KEY, JSON.stringify({ sig: data.orderSignature, ts: Date.now() }));
+        resultDiv.classList.remove('hidden');
+        resultBox.className = 'rounded-xl p-5 border border-cyan-500/40 bg-slate-950/90';
+        resultTitle.className = 'font-bold text-base text-cyan-300';
+        resultTitle.textContent = '🎫 Đã tạo Ticket thành công (Chế độ gửi thủ công)';
+        resultDesc.textContent = 'Đơn hàng đã sẵn sàng! Bạn hãy bấm "Copy nội dung hóa đơn" bên dưới và gửi trực tiếp cho shop qua tin nhắn / Discord.';
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang gửi đơn...';
+
+      const payload = {
+        username: "Meme Sea Shop Bot",
+        embeds: [
+          {
+            title: `🎫 ĐƠN HÀNG MEME SEA MỚI (${data.ticketCode})`,
+            color: 3447003,
+            fields: [
+              { name: "👤 Nhân vật Roblox", value: data.robloxUser, inline: true },
+              { name: "📞 Thông tin liên hệ", value: data.contact, inline: true },
+              { name: "📦 Dịch vụ đã chọn", value: data.itemsText, inline: false },
+              { name: "💰 Tổng giá trị (in-game)", value: `**${data.total}m**`, inline: true },
+              { name: "📝 Ghi chú", value: data.note, inline: false }
+            ],
+            footer: { text: "Chỉ trao đổi qua game • Không giao dịch tiền thật ngoài đời" },
+            timestamp: new Date().toISOString()
+          }
+        ]
+      };
+
+      try {
+        const res = await fetch(cleanedUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        resultDiv.classList.remove('hidden');
+        if (res.ok) {
+          startCooldownTimer();
+          generateCaptcha();
+          localStorage.setItem(STORAGE_LAST_SIG_KEY, JSON.stringify({ sig: data.orderSignature, ts: Date.now() }));
+          resultBox.className = 'rounded-xl p-5 border border-emerald-500/40 bg-emerald-950/20';
+          resultTitle.className = 'font-bold text-base text-emerald-400';
+          resultTitle.textContent = '✅ Gửi Ticket thành công!';
+          resultDesc.textContent = 'Đơn hàng của bạn đã được gửi đi. Shop sẽ liên hệ qua thông tin bạn cung cấp trong thời gian sớm nhất.';
+        } else {
+          throw new Error('HTTP ' + res.status);
+        }
+      } catch (err) {
+        resultDiv.classList.remove('hidden');
+        resultBox.className = 'rounded-xl p-5 border border-amber-500/40 bg-amber-950/20';
+        resultTitle.className = 'font-bold text-base text-amber-400';
+        resultTitle.textContent = '⚠️ Chưa gửi tự động được — Dùng bản sao chép bên dưới';
+        resultDesc.textContent = 'Link Webhook/Worker hiện chưa phản hồi hoặc bị chặn kết nối. Bạn vẫn có thể bấm "Copy nội dung hóa đơn" bên dưới và gửi thẳng cho shop.';
+        updateCooldownUI();
+      } finally {
+        if (getRemainingCooldown() === 0) {
+          submitBtn.disabled = false;
+        }
+        submitBtn.textContent = 'Tạo Ticket & Gửi Đơn';
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function copyOrderManual() {
+      const data = buildOrderData();
+      const resultDiv = document.getElementById('ticket-result');
+      const resultBox = document.getElementById('result-box');
+      const resultTitle = document.getElementById('result-title');
+      const resultDesc = document.getElementById('result-desc');
+      const ticketBadge = document.getElementById('ticket-code-badge');
+      const resultSummary = document.getElementById('result-summary');
+
+      resultDiv.classList.remove('hidden');
+      resultBox.className = 'rounded-xl p-5 border border-cyan-500/40 bg-slate-950/90';
+      resultTitle.className = 'font-bold text-base text-cyan-300';
+      resultTitle.textContent = '📋 Nội dung đơn hàng đã sẵn sàng';
+      resultDesc.textContent = 'Hãy copy đoạn nội dung dưới đây và gửi cho shop để được xử lý.';
+      ticketBadge.textContent = data.ticketCode;
+      resultSummary.textContent = data.summaryText;
+
+      copyToClipboardSafe(data.summaryText).then((copied) => {
+        if (copied) {
+          alert('Đã sao chép nội dung đơn hàng vào bộ nhớ tạm!');
+        } else {
+          selectAllSummary();
+          alert('Trình duyệt chặn tự copy — nội dung đã được bôi đen, bạn hãy bấm Sao chép nhé!');
+        }
+      });
+    }
+
+    function copyResultSummary() {
+      const text = document.getElementById('result-summary').textContent;
+      copyToClipboardSafe(text).then((copied) => {
+        if (copied) {
+          alert('Đã sao chép hóa đơn!');
+        } else {
+          selectAllSummary();
+          alert('Nội dung hóa đơn đã được bôi đen để bạn sao chép.');
+        }
+      });
+    }
+
+    function selectAllSummary() {
+      const el = document.getElementById('result-summary');
+      if (!el) return;
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    renderBoostList();
+    updateUI();
+    generateCaptcha();
+    updateCooldownUI();
+  </script>
+</body>
+</html>
